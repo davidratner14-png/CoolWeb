@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#5a2a87;
+color:white;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:70px;
+height:100vh;
+background:#050505;
+}
+
+.logo{
+padding:18px;
+}
+
+.sidebar a{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:62px;
+color:white;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#242424;
+}
+
+.sidebar i{
+font-size:20px;
+margin-bottom:5px;
+}
+
+.sidebar span{
+font-size:11px;
+}
+
+.topbar{
+position:fixed;
+left:70px;
+right:0;
+top:0;
+height:60px;
+background:#0c0c0c;
+display:flex;
+align-items:center;
+padding:0 20px;
+}
+
+.search{
+width:420px;
+height:38px;
+background:#191919;
+border:1px solid #444;
+padding-left:15px;
+color:white;
+outline:none;
+}
+
+.page{
+margin-left:70px;
+margin-top:60px;
+padding:40px;
+}
+
+h1{
+margin-bottom:10px;
+}
+
+.results{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+gap:25px;
+margin-top:35px;
+}
+
+.item{
+background:#47257c;
+border-radius:10px;
+padding:20px;
+text-align:center;
+}
+
+.item i{
+font-size:45px;
+margin-bottom:15px;
+}
+
+.item button{
+margin-top:15px;
+width:100%;
+height:40px;
+background:#ffd400;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+.item button:hover{
+background:#ffea66;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo"></div>
+
+<a href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+
+<a href="Explore.html"><i class="fa-solid fa-compass"></i><span>Explore</span></a>
+
+<a href="Cart.html"><i class="fa-regular fa-bookmark"></i><span>Cart</span></a>
+
+<a href="#"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></a>
+
+<a href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+
+</div>
+
+<div class="topbar">
+<input class="search" id="searchBox" placeholder="Search">
+</div>
+
+<div class="page">
+
+<h1>Explore</h1>
+
+<h2 id="searchTitle"></h2>
+
+<div class="results" id="results"></div>
+
+</div>
+
+<script>
+
+const items=[
+
+{name:"Weapons",icon:"fa-gun"},
+{name:"Skins",icon:"fa-shirt"},
+{name:"Shop",icon:"fa-bag-shopping"},
+{name:"Maps",icon:"fa-map"},
+{name:"Currencies",icon:"fa-coins"},
+{name:"Events",icon:"fa-calendar"},
+{name:"Tasks",icon:"fa-list-check"},
+{name:"More",icon:"fa-star"}
+
+];
+
+const search=localStorage.getItem("search")||"";
+
+document.getElementById("searchBox").value=search;
+
+document.getElementById("searchTitle").innerHTML=
+search==""?"Showing everything":"Results for \""+search+"\"";
+
+show(search);
+
+function show(text){
+
+const area=document.getElementById("results");
+
+area.innerHTML="";
+
+items.filter(x=>x.name.toLowerCase().includes(text.toLowerCase()))
+.forEach(item=>{
+
+area.innerHTML+=`
+
+<div class="item">
+
+<i class="fa-solid ${item.icon}"></i>
+
+<h2>${item.name}</h2>
+
+<button onclick="addCart('${item.name}','${item.icon}')">
+
+Add To Cart
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById("searchBox").addEventListener("keyup",e=>{
+
+if(e.key=="Enter"){
+
+localStorage.setItem("search",e.target.value);
+
+location.reload();
+
+}
+
+});
+
+function addCart(name,icon){
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+cart.push({name,icon});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert(name+" added to cart!");
+
+}
+
+</script>
+
+</body>
+</html>
